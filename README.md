@@ -55,14 +55,13 @@ Typefaces: Instrument Serif (display) and Schibsted Grotesk (body), self-hosted 
 
 ## Deploy to GitHub Pages
 
-The site is configured for the root URL `https://ajayaiml2004-dot.github.io` (`base: "/"` in `vite.config.ts`, repo name `ajayaiml2004-dot.github.io`).
+The site is configured for the project URL `https://ajayaiml2004-dot.github.io/mainportfolio/` (`base: "/mainportfolio/"` in `vite.config.ts`, repo `ajayaiml2004-dot/mainportfolio`).
 
-1. Create a repository named `ajayaiml2004-dot.github.io` on GitHub (public).
-2. Push this project to the `main` branch.
-3. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-4. The workflow in `.github/workflows/deploy.yml` builds and deploys on every push to `main`.
+1. Push this project to the `main` branch of `ajayaiml2004-dot/mainportfolio`.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions** (the workflow also asks GitHub to enable Pages automatically).
+3. The workflow in `.github/workflows/deploy.yml` builds and deploys on every push to `main`.
 
-If you deploy to a project repo instead (e.g. `ajayaiml2004-dot/portfolio`), change `base` in `vite.config.ts` to `"/portfolio/"`.
+If you rename the repo, change `base` in `vite.config.ts` to match the new repo name.
 
 ## Accessibility and performance
 
