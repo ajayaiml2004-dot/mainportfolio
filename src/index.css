@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14161c;
+  --color-surface: #1f232d;
+  --color-edge: #343a47;
+  --color-bone: #eae6de;
+  --color-haze: #8a90a0;
+  --color-lumen: #9b8cff;
+  --color-ember: #e6b980;
+
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-lumen);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lumen);
+  outline-offset: 3px;
+}
+
+/* Soft radial glow behind the 3D scene, also the fallback if WebGL is unavailable */
+.orb-glow {
+  background:
+    radial-gradient(
+      ellipse closest-side at 58% 46%,
+      rgba(155, 140, 255, 0.22) 0%,
+      rgba(155, 140, 255, 0.08) 34%,
+      rgba(230, 185, 128, 0.05) 52%,
+      transparent 70%
+    );
+}
