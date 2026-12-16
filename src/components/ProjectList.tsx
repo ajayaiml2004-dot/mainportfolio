@@ -4,6 +4,7 @@ import { projects } from "../data/portfolio";
 import type { Project } from "../data/portfolio";
 import { EASE_OUT } from "../lib/motion";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { TechIcon } from "./TechIcon";
 
 function ProjectRow({
   project,
@@ -72,10 +73,20 @@ function ProjectRow({
                 ))}
               </ul>
 
-              <p className="mt-5 text-sm leading-relaxed text-haze">
-                <span className="text-bone/70">Tech: </span>
-                {project.tech.join(", ")}
-              </p>
+              <ul
+                aria-label="Tech stack"
+                className="mt-5 flex flex-wrap items-center gap-2"
+              >
+                {project.tech.map((tech) => (
+                  <li
+                    key={tech}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-edge/70 px-3 py-1 text-[0.8rem] text-bone/85"
+                  >
+                    <TechIcon name={tech} className="h-4 w-4" />
+                    {tech}
+                  </li>
+                ))}
+              </ul>
 
               {project.links.length > 0 && (
                 <div className="mt-6 flex flex-wrap gap-3">

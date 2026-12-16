@@ -12,6 +12,7 @@ import {
 import { EASE_OUT } from "./lib/motion";
 import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion";
 import ProjectList from "./components/ProjectList";
+import { TechIcon } from "./components/TechIcon";
 
 const OrbScene = lazy(() => import("./components/OrbScene"));
 
@@ -190,9 +191,14 @@ function Skills() {
             key={group.label}
             className="grid gap-1 py-4 sm:grid-cols-[170px_1fr] sm:gap-6"
           >
-            <dt className="text-sm text-haze">{group.label}</dt>
-            <dd className="text-[0.95rem] leading-relaxed text-bone/85">
-              {group.items.join(", ")}
+            <dt className="pt-0.5 text-sm text-haze">{group.label}</dt>
+            <dd className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.95rem] leading-relaxed text-bone/85">
+              {group.items.map((item) => (
+                <span key={item} className="inline-flex items-center gap-2">
+                  <TechIcon name={item} />
+                  <span>{item}</span>
+                </span>
+              ))}
             </dd>
           </div>
         ))}
