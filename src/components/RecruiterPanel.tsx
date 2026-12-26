@@ -24,7 +24,7 @@ const questions: Question[] = [
   },
   {
     question: "Which project should I look at first?",
-    answer: `Start with ${handbook.name} — a ${handbook.subtitle}. ${handbook.description}`,
+    answer: `Start with ${handbook.name} — a ${handbook.subtitle}. ${handbook.description} I also ran Qwen3.5 (2B) locally with Ollama in it.`,
     links: [
       ...(handbookLink
         ? [{ label: handbookLink.label, href: handbookLink.href, external: true }]
@@ -35,7 +35,7 @@ const questions: Question[] = [
   {
     question: "What is your tech stack?",
     answer:
-      "Python, JavaScript (ES6+), TypeScript, React.js, React Native, Node.js, Express.js, REST APIs and Firebase Authentication, plus Generative AI with RAG pipelines, LLMs, the Gemini API, embeddings and semantic search.",
+      "Python, JavaScript (ES6+), TypeScript, React.js, React Native, Node.js, Express.js, REST APIs and Firebase Authentication, plus Generative AI with RAG pipelines, LLMs, the Gemini API, Qwen3.5 (2B, run locally) with Ollama, embeddings and semantic search.",
     links: [],
   },
   {
