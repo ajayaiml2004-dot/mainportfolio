@@ -96,7 +96,7 @@ export function RecruiterPanel() {
             aria-hidden="true"
             className="h-1.5 w-1.5 rounded-full bg-accent"
           />
-          Recruiter in 30 seconds
+          Ask About Me
         </h2>
         <span
           aria-hidden="true"
