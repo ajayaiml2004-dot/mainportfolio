@@ -28,18 +28,33 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "Handbook Assistant",
-    subtitle: "RAG question-answering system with voice input",
+    subtitle: "RAG question-answering assistant with voice input and conversation memory",
     description:
-      "A RAG app that answers typed or spoken questions using only your uploaded PDF handbook.",
+      "A RAG app that answers typed or spoken questions using only your uploaded PDF handbook, with a React frontend and FastAPI backend.",
     highlights: [
-      "Built an end-to-end RAG application that answers questions from uploaded PDF handbooks using only the document's content.",
-      "Implemented section-based chunking with a fixed-size overlapping fallback (800 characters, 150 overlap) to preserve context across boundaries.",
-      "Generated batched embeddings with separate document and query task types, and ranked the top-K chunks using vectorized cosine similarity on normalized vectors.",
-      "Added a tunable similarity threshold that rejects out-of-scope questions and a grounded prompt that limits Gemini to retrieved context.",
-      "Integrated voice input with Gemini speech-to-text so spoken questions run through the same retrieval pipeline.",
-      "Optimized performance with caching, batched API calls, and session-state history with duplicate-request protection.",
+      "Built an end-to-end RAG assistant that answers typed or spoken questions using only the uploaded PDF handbook.",
+      "Implemented section-based chunking with an overlapping fallback (800 characters, 150 overlap) and ranked the top-K chunks using vectorized cosine similarity on normalized embeddings.",
+      "Used separate batched document/query embeddings, a tunable similarity threshold to reject out-of-scope questions, and a grounded prompt limiting Gemini to retrieved context.",
+      "Built the RAG pipeline manually first, then rebuilt it with LangChain and added conversation memory.",
+      "Added a router that separates small talk from handbook questions.",
+      "Used Gemini and also ran Qwen3.5 (2B) locally with Ollama; integrated Gemini speech-to-text for voice questions.",
+      "Moved the UI from Streamlit to a React frontend with a FastAPI backend.",
+      "Added caching, batched API calls, and session-history handling with duplicate-request protection.",
     ],
-    tech: ["Python", "Streamlit", "Gemini API", "NumPy", "pypdf"],
+    tech: [
+      "Python",
+      "RAG",
+      "Embeddings",
+      "LangChain",
+      "Gemini API",
+      "Ollama",
+      "Qwen3.5",
+      "FastAPI",
+      "React",
+      "Streamlit",
+      "NumPy",
+      "pypdf",
+    ],
     links: [
       {
         label: "View code on GitHub",
@@ -110,6 +125,7 @@ export const skillGroups: { label: string; items: string[] }[] = [
       "RAG Pipelines",
       "LLMs",
       "Gemini API",
+      "Qwen3.5",
       "Embeddings",
       "Semantic Search",
       "Cosine Similarity",
@@ -152,7 +168,7 @@ export const skillGroups: { label: string; items: string[] }[] = [
   },
   {
     label: "Tools",
-    items: ["Git", "GitHub", "VS Code", "Postman", "Android Studio"],
+    items: ["Git", "GitHub", "VS Code", "Postman", "Ollama", "Android Studio"],
   },
 ];
 

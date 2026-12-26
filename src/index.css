@@ -1,40 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #14161c;
-  --color-surface: #1f232d;
-  --color-edge: #343a47;
-  --color-bone: #eae6de;
-  --color-haze: #8a90a0;
-  --color-lumen: #9b8cff;
-  --color-ember: #e6b980;
+  --color-bg: #0a0a0a;
+  --color-surface: #111111;
+  --color-line: #242424;
+  --color-text: #f5f5f5;
+  --color-muted: #a3a3a3;
+  --color-accent: #a78bfa;
 
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--color-ink);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  background-color: var(--color-bg);
 }
 
 body {
   margin: 0;
-  background-color: var(--color-ink);
-  color: var(--color-bone);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -42,23 +30,106 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-lumen);
-  color: var(--color-ink);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-lumen);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* Soft radial glow behind the 3D scene, also the fallback if WebGL is unavailable */
-.orb-glow {
-  background:
-    radial-gradient(
-      ellipse closest-side at 58% 46%,
-      rgba(155, 140, 255, 0.22) 0%,
-      rgba(155, 140, 255, 0.08) 34%,
-      rgba(230, 185, 128, 0.05) 52%,
-      transparent 70%
-    );
+/* Hero entrance: gentle rise, staggered with inline animation-delay. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    opacity: 0;
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+/* Typewriter caret while an answer is being revealed. */
+@keyframes caret-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.typing-caret {
+  display: inline-block;
+  width: 0.45em;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.16em;
+  background-color: var(--color-accent);
+  animation: caret-blink 0.8s steps(2, start) infinite;
+}
+
+/* Scroll reveal: toggled by the Reveal component via data-visible. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Profile photo: grayscale and scale are driven by scroll position through
+   these custom properties (set in App.tsx). Only filter and transform change. */
+.photo-scroll {
+  filter: grayscale(var(--photo-grayscale, 1));
+  transform: scale(var(--photo-scale, 1));
+  transition: filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter, transform;
+}
+
+/* Desktop hover always shows full colour. */
+@media (hover: hover) and (pointer: fine) {
+  .photo-scroll:hover {
+    filter: grayscale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .rise,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .photo-scroll {
+    filter: grayscale(1);
+    transform: none;
+    transition: none;
+  }
 }

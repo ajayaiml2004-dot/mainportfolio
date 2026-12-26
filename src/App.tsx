@@ -1,7 +1,5 @@
-import { lazy, Suspense } from "react";
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
 import {
   certifications,
   education,
@@ -9,232 +7,284 @@ import {
   profile,
   skillGroups,
 } from "./data/portfolio";
-import { EASE_OUT } from "./lib/motion";
-import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion";
 import ProjectList from "./components/ProjectList";
+import { RecruiterPanel } from "./components/RecruiterPanel";
+import { Reveal } from "./components/Reveal";
 import { TechIcon } from "./components/TechIcon";
-
-const OrbScene = lazy(() => import("./components/OrbScene"));
 
 const base = import.meta.env.BASE_URL;
 
-const heroContainer: Variants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.15 },
-  },
-};
-
-const heroItem: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: EASE_OUT },
-  },
-};
+const primaryButton =
+  "inline-flex items-center justify-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-text";
+const secondaryButton =
+  "inline-flex items-center justify-center gap-2 rounded-md border border-line px-5 py-2.5 text-sm text-text transition-colors hover:border-accent hover:text-accent";
 
 function Section({
   id,
+  index,
   title,
-  aside,
   children,
 }: {
   id: string;
+  index: string;
   title: string;
-  aside?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
-      className="scroll-mt-24 border-t border-edge/50 py-16 md:py-24"
+      className="scroll-mt-16 border-t border-line py-20 md:py-28"
     >
-      <div className="grid gap-6 md:grid-cols-[180px_1fr] md:gap-12">
+      <div className="grid gap-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-16">
         <div>
-          <h2 className="font-display text-3xl leading-none text-bone md:text-4xl">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-muted">
+            {index}
+          </p>
+          <h2 className="mt-3 text-2xl font-medium tracking-[-0.02em] text-text md:text-3xl">
             {title}
           </h2>
-          {aside}
         </div>
-        <div>{children}</div>
+        <div className="min-w-0">{children}</div>
       </div>
     </section>
   );
 }
 
-function Hero({ reducedMotion }: { reducedMotion: boolean }) {
+function Hero() {
   return (
     <section
       id="top"
       aria-label="Introduction"
-      className="relative pb-16 pt-10 lg:flex lg:min-h-[82vh] lg:items-center lg:pb-20 lg:pt-8"
+      className="pb-16 pt-16 md:pb-24 md:pt-24"
     >
-      <motion.div
-        className="relative z-10 max-w-2xl"
-        variants={heroContainer}
-        initial={reducedMotion ? false : "hidden"}
-        animate="show"
-      >
-        <motion.p variants={heroItem} className="text-base text-haze">
+      <div className="max-w-3xl">
+        <p
+          className="rise flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted"
+          style={{ animationDelay: "0ms" }}
+        >
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
           {profile.role}
-        </motion.p>
+        </p>
 
-        <motion.h1
-          variants={heroItem}
-          className="mt-4 font-display text-[clamp(3.5rem,10vw,7.5rem)] leading-[0.88] tracking-[-0.02em] text-bone"
+        <h1
+          className="rise mt-6 text-[clamp(3.25rem,10vw,6.75rem)] font-medium leading-[0.95] tracking-[-0.04em] text-text"
+          style={{ animationDelay: "90ms" }}
         >
           <span className="block">Ajay</span>
           <span className="block">Kumar R</span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          variants={heroItem}
-          className="mt-6 max-w-[34ch] text-xl leading-snug text-bone/85 md:text-2xl"
+        <p
+          className="rise mt-7 max-w-xl text-lg leading-relaxed text-muted md:text-xl"
+          style={{ animationDelay: "180ms" }}
         >
           {profile.tagline}
-        </motion.p>
+        </p>
 
-        <motion.div
-          variants={heroItem}
-          className="mt-8 flex flex-wrap items-center gap-3"
+        <div
+          className="rise mt-10 flex flex-wrap items-center gap-3"
+          style={{ animationDelay: "270ms" }}
         >
-          <a
-            href="#work"
-            className="inline-flex items-center rounded-full bg-lumen px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-bone"
-          >
-            See work
+          <a href="#work" className={primaryButton}>
+            View projects
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              className="h-3.5 w-3.5"
+            >
+              <path
+                d="M8 3v10M4.5 9.5 8 13l3.5-3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </a>
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex items-center rounded-full border border-edge px-5 py-2.5 text-sm text-bone transition-colors hover:border-lumen hover:text-lumen"
-          >
-            Email me
+          <a href="#contact" className={secondaryButton}>
+            Get in touch
           </a>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
-      <div className="orb-glow pointer-events-none relative mt-8 h-[300px] w-full sm:h-[380px] lg:absolute lg:right-[-14%] lg:top-1/2 lg:mt-0 lg:h-[min(88vh,56vw)] lg:w-[56vw] lg:-translate-y-1/2">
-        <Suspense fallback={null}>
-          <OrbScene reducedMotion={reducedMotion} />
-        </Suspense>
+      <div
+        className="rise mt-16 md:mt-20"
+        style={{ animationDelay: "360ms" }}
+      >
+        <RecruiterPanel />
       </div>
     </section>
   );
 }
 
 function About() {
+  const photoRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const photo = photoRef.current;
+    if (!photo) return;
+
+    const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    const apply = () => {
+      frame = 0;
+      if (reduceQuery.matches) return;
+
+      const rect = photo.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const photoCenter = rect.top + rect.height / 2;
+      const distance = Math.abs(photoCenter - viewportHeight / 2);
+
+      const inner = viewportHeight * 0.1;
+      const outer = viewportHeight * 0.4;
+      const progress = Math.min(1, Math.max(0, (outer - distance) / (outer - inner)));
+
+      photo.style.setProperty("--photo-grayscale", (1 - progress).toFixed(4));
+      photo.style.setProperty("--photo-scale", (1 + 0.04 * progress).toFixed(4));
+    };
+
+    const requestApply = () => {
+      if (!frame) frame = window.requestAnimationFrame(apply);
+    };
+
+    apply();
+    window.addEventListener("scroll", requestApply, { passive: true });
+    window.addEventListener("resize", requestApply);
+    reduceQuery.addEventListener("change", requestApply);
+
+    return () => {
+      window.removeEventListener("scroll", requestApply);
+      window.removeEventListener("resize", requestApply);
+      reduceQuery.removeEventListener("change", requestApply);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <Section
-      id="about"
-      title="About"
-      aside={
-        <img
-          src={`${base}${profile.photo}`}
-          alt="Portrait of Ajay Kumar R"
-          width={160}
-          height={160}
-          loading="lazy"
-          className="mt-6 h-40 w-40 rounded-sm border border-edge object-cover object-top grayscale transition-[filter] duration-500 hover:grayscale-0"
-        />
-      }
-    >
-      <div className="max-w-[66ch]">
-        <p className="text-base leading-relaxed text-bone/85 md:text-lg md:leading-relaxed">
-          {profile.bio}
-        </p>
-        <p className="mt-4 text-sm text-haze">{profile.location}</p>
-      </div>
-
-      <div className="mt-12 grid gap-10 border-t border-edge/40 pt-8 sm:grid-cols-2">
-        <div>
-          <h3 className="text-sm font-medium text-haze">Education</h3>
-          <p className="mt-3 font-display text-2xl leading-snug text-bone">
-            {education.degree}
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-bone/75">
-            {education.institution}
-          </p>
-          <p className="mt-1 text-sm text-haze">
-            {education.detail}, {education.period}
-          </p>
+    <Section id="about" index="01" title="About">
+      <Reveal>
+        <div className="grid gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-12">
+          <div>
+            <p className="text-base leading-relaxed text-muted md:text-lg">
+              {profile.bio}
+            </p>
+            <p className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
+              {profile.location}
+            </p>
+          </div>
+          <img
+            ref={photoRef}
+            src={`${base}${profile.photo}`}
+            alt="Portrait of Ajay Kumar R"
+            width={160}
+            height={160}
+            loading="lazy"
+            className="photo-scroll h-36 w-36 rounded-lg border border-line object-cover object-top sm:h-40 sm:w-40"
+          />
         </div>
+      </Reveal>
 
-        <div>
-          <h3 className="text-sm font-medium text-haze">Certifications</h3>
-          <ul className="mt-3 space-y-3">
-            {certifications.map((certification) => (
-              <li
-                key={certification.name}
-                className="text-sm leading-relaxed text-bone/85"
-              >
-                <span className="text-bone">{certification.name}</span>
-                <span className="mt-0.5 block text-haze">
-                  {certification.issuer}
-                  {certification.year ? `, ${certification.year}` : ""}
-                </span>
-              </li>
-            ))}
-          </ul>
+      <Reveal delay={80}>
+        <div className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-2">
+          <div>
+            <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+              Education
+            </h3>
+            <p className="mt-4 text-lg font-medium leading-snug tracking-[-0.01em] text-text md:text-xl">
+              {education.degree}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {education.institution}
+            </p>
+            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+              {education.detail} · {education.period}
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+              Certifications
+            </h3>
+            <ul className="mt-4 space-y-4">
+              {certifications.map((certification) => (
+                <li key={certification.name} className="text-sm leading-relaxed">
+                  <span className="text-text">{certification.name}</span>
+                  <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                    {certification.issuer}
+                    {certification.year ? ` · ${certification.year}` : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
+      </Reveal>
     </Section>
   );
 }
 
 function Skills() {
   return (
-    <Section id="skills" title="Skills">
-      <dl className="divide-y divide-edge/40">
-        {skillGroups.map((group) => (
-          <div
-            key={group.label}
-            className="grid gap-1 py-4 sm:grid-cols-[170px_1fr] sm:gap-6"
-          >
-            <dt className="pt-0.5 text-sm text-haze">{group.label}</dt>
-            <dd className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.95rem] leading-relaxed text-bone/85">
-              {group.items.map((item) => (
-                <span key={item} className="inline-flex items-center gap-2">
-                  <TechIcon name={item} />
-                  <span>{item}</span>
-                </span>
-              ))}
-            </dd>
-          </div>
-        ))}
-      </dl>
+    <Section id="skills" index="02" title="Skills">
+      <Reveal>
+        <dl className="divide-y divide-line border-y border-line">
+          {skillGroups.map((group) => (
+            <div
+              key={group.label}
+              className="grid gap-3 py-6 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-8 md:py-7"
+            >
+              <dt className="pt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted sm:text-[11px]">
+                {group.label}
+              </dt>
+              <dd className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-2 rounded-md border border-line bg-surface/40 px-3 py-1.5 font-mono text-[11px] text-text/90 transition-colors hover:border-muted/60"
+                  >
+                    <TechIcon name={item} className="h-3.5 w-3.5" />
+                    {item}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
     </Section>
   );
 }
 
 function Work() {
   return (
-    <Section id="work" title="Selected work">
-      <ProjectList />
+    <Section id="work" index="03" title="Selected work">
+      <Reveal>
+        <ProjectList />
+      </Reveal>
     </Section>
   );
 }
 
 function Contact() {
   return (
-    <Section id="contact" title="Contact">
-      <div className="max-w-[60ch]">
-        <p className="text-base leading-relaxed text-bone/85 md:text-lg md:leading-relaxed">
+    <Section id="contact" index="04" title="Contact">
+      <Reveal>
+        <p className="max-w-xl text-base leading-relaxed text-muted md:text-lg">
           Open to Generative AI and full-stack roles, internships and
           collaborations. Email is the fastest way to reach me.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex items-center rounded-full bg-lumen px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-bone"
-          >
+          <a href={`mailto:${profile.email}`} className={primaryButton}>
             Email me
           </a>
           <a
             href={`${base}${profile.resume}`}
             download
-            className="inline-flex items-center rounded-full border border-edge px-5 py-2.5 text-sm text-bone transition-colors hover:border-lumen hover:text-lumen"
+            className={secondaryButton}
           >
             Download CV
           </a>
@@ -242,7 +292,7 @@ function Contact() {
             href={profile.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center rounded-full border border-edge px-5 py-2.5 text-sm text-bone transition-colors hover:border-lumen hover:text-lumen"
+            className={secondaryButton}
           >
             LinkedIn
           </a>
@@ -250,58 +300,72 @@ function Contact() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center rounded-full border border-edge px-5 py-2.5 text-sm text-bone transition-colors hover:border-lumen hover:text-lumen"
+            className={secondaryButton}
           >
             GitHub
           </a>
         </div>
 
-        <dl className="mt-10 grid gap-3 text-sm sm:grid-cols-[100px_1fr] sm:gap-x-6 sm:gap-y-2">
-          <dt className="text-haze">Email</dt>
+        <dl className="mt-12 grid max-w-md gap-x-8 gap-y-4 border-t border-line pt-8 text-sm sm:grid-cols-[100px_minmax(0,1fr)]">
+          <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+            Email
+          </dt>
           <dd>
             <a
               href={`mailto:${profile.email}`}
-              className="text-bone transition-colors hover:text-lumen"
+              className="break-all text-text transition-colors hover:text-accent"
             >
               {profile.email}
             </a>
           </dd>
 
-          <dt className="text-haze">Location</dt>
-          <dd className="text-bone/85">{profile.location}</dd>
+          <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+            Phone
+          </dt>
+          <dd>
+            <a
+              href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+              className="text-text transition-colors hover:text-accent"
+            >
+              {profile.phone}
+            </a>
+          </dd>
+
+          <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+            Location
+          </dt>
+          <dd className="text-text/90">{profile.location}</dd>
         </dl>
-      </div>
+      </Reveal>
     </Section>
   );
 }
 
 export default function App() {
-  const reducedMotion = usePrefersReducedMotion();
-
   return (
-    <div className="min-h-screen overflow-x-clip bg-ink text-bone">
+    <div className="min-h-screen overflow-x-clip bg-bg text-text">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-lumen focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-bg"
       >
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-edge/40 bg-ink/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4 md:px-10">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 md:px-10">
           <a
             href="#top"
-            className="font-display text-xl leading-none text-bone md:text-2xl"
+            className="text-xs font-medium tracking-tight text-text sm:text-[15px]"
           >
-            Ajay Kumar R
+            Ajay Kumar R<span className="text-accent">.</span>
           </a>
           <nav aria-label="Primary">
-            <ul className="flex items-center gap-4 text-[0.8rem] text-haze sm:text-sm">
+            <ul className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted sm:gap-7 sm:text-[11px] sm:tracking-[0.14em]">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="transition-colors hover:text-bone"
+                    className="transition-colors hover:text-text"
                   >
                     {item.label}
                   </a>
@@ -312,19 +376,18 @@ export default function App() {
         </div>
       </header>
 
-      <main id="main" className="mx-auto max-w-6xl px-6 md:px-10">
-        <div className="relative border-l border-edge/50 pl-5 md:pl-10">
-          <Hero reducedMotion={reducedMotion} />
-          <About />
-          <Skills />
-          <Work />
-          <Contact />
-        </div>
+      <main id="main" className="mx-auto max-w-6xl px-5 md:px-10">
+        <Hero />
+        <About />
+        <Skills />
+        <Work />
+        <Contact />
       </main>
 
-      <footer className="border-t border-edge/50">
-        <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-haze md:px-10">
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-8 font-mono text-[10px] uppercase tracking-[0.16em] text-muted md:px-10">
           <p>© 2026 Ajay Kumar R</p>
+          <p>{profile.role}</p>
         </div>
       </footer>
     </div>

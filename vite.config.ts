@@ -6,8 +6,4 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   base: "/mainportfolio/",
   plugins: [react(), tailwindcss()],
-  build: {
-    // Three.js is the bulk of the lazy-loaded OrbScene chunk; that is expected.
-    chunkSizeWarningLimit: 1000,
-  },
 });

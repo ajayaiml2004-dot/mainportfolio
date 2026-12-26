@@ -12,6 +12,7 @@ import {
   SiJavascript,
   SiNodedotjs,
   SiNumpy,
+  SiOllama,
   SiPostman,
   SiPython,
   SiPytorch,
@@ -107,6 +108,7 @@ const techIcons: Record<string, TechIconSpec> = {
   GitHub: { Icon: SiGithub, color: BONE },
   "VS Code": { Icon: TbBrandVscode, color: "#2AA3F0" },
   Postman: { Icon: SiPostman, color: "#FF6C37" },
+  Ollama: { Icon: SiOllama, color: BONE },
   "Android Studio": { Icon: SiAndroidstudio, color: "#3DDC84" },
 };
 
